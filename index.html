@@ -1,1 +1,624 @@
-ok
+<!DOCTYPE html >
+<html>
+  <head>
+    <title>Falcon vision group </title>
+    <style>
+      
+      body{background-color: lightblue;}
+    header{text-align: center;}
+    nav{text-align: center;background-color:white;Padding:15px;font-size: 20px; font-weight: bold;}
+nav a{text-decoration: none;color: black;margin: 15px;}
+    .banner{background-color: lightblue;text-align:center;padding: 10px}
+  .products-container{display: grid;grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); justify-content: center;  gap:5px;}
+.product{
+    width:220px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    text-align:center;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+  button{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    background:green;
+    color:white;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+.about h2{
+    font-size: 30px;
+}
+
+.about p{
+    font-size: 18px;
+    line-height: 1.6;} 
+  .why-us{
+    padding:40px;
+    text-align:center;
+}
+
+.features{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.feature{
+    width:220px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px gray;}  
+   .contact{
+    background-color:#f5f5f5;
+    text-align:center;
+    padding:40px;
+}
+
+.contact h2{
+    margin-bottom:20px;
+}
+
+.contact p{
+    font-size:18px;
+    margin:10px;
+}
+  footer{
+    background-color:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+footer p{
+    margin:8px;
+}
+
+footer h3{
+    margin-bottom:10px;
+}  
+      .reviews{
+    padding:40px;
+    text-align:center;
+    background:#f8f8f8;
+}
+
+.review-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.review{
+    width:250px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px gray;
+}
+    
+  .cart-btn{
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 0px;
+    width: 80%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cart-btn:hover{
+    background-color: darkgreen;}  
+
+
+.login{
+    width:350px;
+    margin:30px auto;
+    text-align:center;
+}
+
+.login input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+.login button{
+    padding:10px 20px;
+    margin:5px;
+}
+
+#login-msg{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+
+
+
+      
+  /* Responsive Design */
+
+@media (max-width:768px){
+
+    header h1{
+        font-size:30px;
+    }
+
+    nav{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .products-container{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .product{
+        width:150px;
+    }
+
+    .gallery-container{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .banner img{
+        width:100%;
+        height:auto;
+    }
+
+.checkout{
+    width:90%;
+    max-width:500px;
+    margin:30px auto;
+    text-align:center;
+}
+
+.checkout input,
+.checkout textarea,
+.checkout button{
+    display:block;
+    width:90%;
+    max-width:400px;
+    margin:10px auto;
+}
+
+.checkout button{
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+  .search-box{
+    text-align:center;
+    margin:15px;
+}
+
+.search-box input{
+    width:260px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.search-box button{
+    padding:10px 15px;
+}
+  .slider img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+  }
+      .product img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+    </style>
+  </head>
+ <body>
+  <header><div class="search-box">
+    <input type="text" id="search" placeholder="Search products..." onkeyup="searchProduct()">
+    <button>🔍</button>
+</div>
+    <h1>Falcon vision dairy</h1>
+    <p>Fresh and Pure Dairy Products</p>
+    <div class="slider">
+
+<img id="slide"
+
+src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=1200"
+
+width="100%"> </div>
+    </header>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">About</a>
+    <a href="#">why us</a>
+    <a href="#">Contact</a>
+  </nav> 
+   <h3>🛒 Cart: <span id="cart-count">0</span></h3>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<div id="cart-items">
+No Product Added
+</div>
+
+<br>
+
+<button onclick="clearCart()">Clear Cart</button>
+
+
+
+   
+
+<section class="login">
+
+<h2>Login / Sign Up</h2>
+
+<input type="text" id="username" placeholder="Username"><br><br>
+
+<input type="password" id="password" placeholder="Password"><br><br>
+
+<button onclick="signup()">Sign Up</button>
+
+<button onclick="login()">Login</button>
+
+<p id="login-msg"></p>
+
+</section>
+   
+
+
+
+
+   <section class="banner">
+   <h2>Welcome to Falcon Vision Dairy</h2>  
+     
+
+</div>
+     <section class="products-container">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400" alt="Milk">
+<h3>Milk</h3>
+<p>Fresh Buffalo Milk</p>
+<h4>₹80</h4>
+<button onclick="buyNow()">Buy Now</button>
+
+<div class="quantity">
+<button onclick="decrease(this)">-</button>
+<span class="qty">1</span>
+<button onclick="increase(this)">+</button>
+</div>
+
+<button class="cart-btn" onclick="addToCart('Milk',80,this)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400" alt="Ghee">
+<h3>Ghee</h3>
+<p>100% Pure Buffalo Ghee</p>
+<h4>₹1500</h4>
+<button onclick="buyNow()">Buy Now</button>
+
+<div class="quantity">
+<button onclick="decrease(this)">-</button>
+<span class="qty">1</span>
+<button onclick="increase(this)">+</button>
+</div>
+
+<button class="cart-btn" onclick="addToCart('Ghee',1500,this)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" alt="Mustard Oil">
+<h3>Mustard Oil</h3>
+<p>100% Natural Mustard Oil</p>
+<h4>₹250</h4>
+<button onclick="buyNow()">Buy Now</button>
+
+<div class="quantity">
+<button onclick="decrease(this)">-</button>
+<span class="qty">1</span>
+<button onclick="increase(this)">+</button>
+</div>
+
+<button class="cart-btn" onclick="addToCart('Mustard Oil',250,this)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400" alt="Paneer">
+<h3>Paneer</h3>
+<p>100% Natural Paneer</p>
+<h4>₹300</h4>
+<button onclick="buyNow()">Buy Now</button>
+
+<div class="quantity">
+<button onclick="decrease(this)">-</button>
+<span class="qty">1</span>
+<button onclick="increase(this)">+</button>
+</div>
+
+<button class="cart-btn" onclick="addToCart('Paneer',300,this)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=400" alt="Flour">
+<h3>Fresh Wheat Flour</h3>
+<p>100% Natural Flour</p>
+<h4>₹70</h4>
+<button onclick="buyNow()">Buy Now</button>
+
+<div class="quantity">
+<button onclick="decrease(this)">-</button>
+<span class="qty">1</span>
+<button onclick="increase(this)">+</button>
+</div>
+
+<button class="cart-btn" onclick="addToCart('Flour',70,this)">Add to Cart</button>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400" alt="Vegetables">
+<h3>Green Vegetables</h3>
+<p>Fresh Green Vegetables</p>
+<h4>₹60</h4>
+<button onclick="buyNow()">Buy Now</button>
+
+<div class="quantity">
+<button onclick="decrease(this)">-</button>
+<span class="qty">1</span>
+<button onclick="increase(this)">+</button>
+</div>
+
+<button class="cart-btn" onclick="addToCart('Green Vegetable',60,this)">Add to Cart</button>
+</div>
+
+</section>
+     <section class="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>📍 Alwar, Rajasthan</p>
+
+    <p>📞 +91 8875129292</p>
+
+    <p>📧 info@falconvisiondairy.com</p>
+
+</section>
+     <footer>
+
+    <h3>Falcon Vision Dairy</h3>
+
+    <p>Fresh & Pure Dairy Products</p>
+
+    <p>📞 +91 9876543210</p>
+
+    <p>📧 info@falconvisiondairy.com</p>
+
+    <p>© 2026 Falcon Vision Dairy. All Rights Reserved.</p>
+
+</footer>
+     <section class="reviews">
+
+    <h2>Customer Reviews</h2>
+
+    <div class="review-container">
+
+        <div class="review">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Very Fresh Milk. Excellent Quality."</p>
+            <h4>- Imran Khan</h4>
+        </div>
+
+        <div class="review">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Pure Desi Ghee. Highly Recommended."</p>
+            <h4>- Ali Khan</h4>
+        </div>
+
+        <div class="review">
+            <h3>⭐⭐⭐⭐⭐</h3>
+            <p>"Fast Delivery and Best Service."</p>
+            <h4>- Rahul Sharma</h4>
+        </div>
+
+    </div>
+
+</section>
+     
+
+<button onclick="welcome()">Click Me</button>
+    
+  <script>
+    
+  let cart = 0;
+let total = 0;
+
+    function addToCart(productName, price) {
+    cart++;
+    total += price;
+
+    document.getElementById("cart-count").innerText = cart;
+    document.getElementById("total").innerText = total;
+
+    let items = document.getElementById("cart-items");
+
+    if (items.innerHTML === "No Product Added" || items.innerHTML === "No Product") {
+        items.innerHTML = "";
+    }
+
+    items.innerHTML += productName + " - ₹" + price + "<br>";    alert(productName + " Added to Cart");
+}
+
+
+
+
+function clearCart() {
+    cart = 0;
+    total = 0;
+
+    document.getElementById("cart-count").innerText = 0;
+    document.getElementById("total").innerText = 0;
+    document.getElementById("cart-items").innerHTML = "No Product Added";
+    document.getElementById("summary").innerHTML = "No Order Yet";
+}
+
+function buyNow() {
+    alert("Thank you! Your order has been received.");
+}
+
+function placeOrder() {
+
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let address = document.getElementById("address").value;
+
+    if (name === "" || mobile === "" || address === "") {
+        alert("Please fill all details");
+        return;
+    }
+
+    document.getElementById("summary").innerHTML =
+        "<b>Name:</b> " + name +
+        "<br><b>Mobile:</b> " + mobile +
+        "<br><b>Address:</b> " + address +
+        "<br><b>Total:</b> ₹" + total;
+
+    alert("Order Placed Successfully!");
+}
+
+function whatsappOrder() {
+
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let address = document.getElementById("address").value;
+
+    let message =
+        "New Order%0A%0A" +
+        "Name: " + name + "%0A" +
+        "Mobile: " + mobile + "%0A" +
+        "Address: " + address + "%0A" +
+        "Total: ₹" + total;
+
+    window.open("https://wa.me/918875129292?text=" + message);
+}
+
+function increase(btn) {
+    let qty = btn.previousElementSibling;
+    qty.innerText = Number(qty.innerText) + 1;
+}
+
+function decrease(btn) {
+    let qty = btn.nextElementSibling;
+
+    if (Number(qty.innerText) > 1) {
+        qty.innerText = Number(qty.innerText) - 1;
+    }}
+let images = [
+"https://images.unsplash.com/photo-1563636619-e9143da7973b?w=1200",
+"https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200",
+"https://images.unsplash.com/photo-1471193945509-9ad0617afabf?w=1200"
+];
+let index = 0;
+
+setInterval(function(){
+
+index++;
+
+if(index >= images.length){
+    index = 0;
+}
+
+document.getElementById("slide").src = images[index];
+
+},3000);
+
+
+function signup(){
+
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+
+if(username=="" || password==""){
+    alert("Please fill all fields");
+    return;
+}
+
+localStorage.setItem("username",username);
+localStorage.setItem("password",password);
+
+document.getElementById("login-msg").innerHTML="✅ Account Created Successfully";
+}
+
+function login(){
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+
+let savedUser=localStorage.getItem("username");
+let savedPass=localStorage.getItem("password");
+
+if(username===savedUser && password===savedPass){
+
+document.getElementById("login-msg").innerHTML="✅ Login Successful";
+
+alert("Welcome "+username);
+
+}else{
+
+document.getElementById("login-msg").innerHTML="❌ Invalid Username or Password";
+
+}
+
+}
+    function searchProduct(){
+
+let input = document.getElementById("search").value.toLowerCase();
+
+let products = document.getElementsByClassName("product");
+
+for(let i=0; i<products.length; i++){
+
+let name = products[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+if(name.indexOf(input) > -1){
+products[i].style.display = "block";
+}else{
+products[i].style.display = "none";
+}
+
+}
+
+}
+       
+</script>
+  
+
+
+
+ </body> 
+</html>
